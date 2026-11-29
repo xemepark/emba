@@ -96,8 +96,8 @@ mark{background:light-dark(#f3dcf9,#5a2a68);color:inherit;border-radius:3px}
   <div class="empty" id="empty"><div><b>找不到符合的同學</b><br>試試只打姓名的一個字，或公司名稱</div></div>
 </main>
 <div class="hint">左右滑動看下一位</div>
-<div class="ov" id="ov" role="dialog" aria-label="全部名單">
-  <header><div class="top"><h1>全部名單<small id="gcount"></small></h1><button class="btn" id="closeGrid">關閉</button></div>
+<div class="ov open" id="ov" role="dialog" aria-label="全部名單">
+  <header><div class="top"><h1>全部名單<small id="gcount"></small></h1><button class="btn" id="closeGrid">滑動瀏覽</button></div>
     <div class="size"><span>縮圖</span><button class="btn" id="smaller" aria-label="縮小縮圖">－</button><input type="range" id="cols" min="2" max="10" step="1" aria-label="每列人數" style="direction:rtl"><button class="btn" id="bigger" aria-label="放大縮圖">＋</button><output id="colsOut"></output></div></header>
   <div class="grid" id="grid"></div>
 </div>
