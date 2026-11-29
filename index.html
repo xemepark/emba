@@ -54,7 +54,7 @@ mark{background:light-dark(#f3dcf9,#5a2a68);color:inherit;border-radius:3px}
 .hint{flex:none;text-align:center;color:var(--mute);font-size:13px;padding:0 0 10px}
 .ov{position:fixed;inset:0;background:var(--bg);z-index:5;display:none;flex-direction:column}
 .ov.open{display:flex}
-.ov header{border-bottom:1px solid var(--line)}
+.ov header{border-bottom:1px solid var(--line)}.ov header .count{font-size:14px}
 .grid{flex:1;overflow-y:auto;padding:12px max(4vw,14px) 24px;display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:var(--gap,12px);align-content:start;grid-auto-rows:max-content}
 .tile{display:flex;flex-direction:column;flex:none;height:auto;border:0;background:var(--card);border-radius:14px;overflow:hidden;padding:0;cursor:pointer;color:var(--ink);text-align:center;font:inherit}
 .tile img{flex:none;height:auto;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 30%;display:block}
@@ -98,7 +98,9 @@ mark{background:light-dark(#f3dcf9,#5a2a68);color:inherit;border-radius:3px}
 <div class="hint">左右滑動看下一位</div>
 <div class="ov open" id="ov" role="dialog" aria-label="全部名單">
   <header><div class="top"><h1>全部名單<small id="gcount"></small></h1><button class="btn" id="closeGrid">滑動瀏覽</button></div>
-    <div class="size"><span>縮圖</span><button class="btn" id="smaller" aria-label="縮小縮圖">－</button><input type="range" id="cols" min="2" max="10" step="1" aria-label="每列人數" style="direction:rtl"><button class="btn" id="bigger" aria-label="放大縮圖">＋</button><output id="colsOut"></output></div></header>
+    <div class="size"><span>縮圖</span><button class="btn" id="smaller" aria-label="縮小縮圖">－</button><input type="range" id="cols" min="2" max="10" step="1" aria-label="每列人數" style="direction:rtl"><button class="btn" id="bigger" aria-label="放大縮圖">＋</button><output id="colsOut"></output></div>
+    <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q2" type="search" placeholder="搜尋姓名、公司或職稱" autocomplete="off" aria-label="搜尋名單"></div>
+    <div class="row" role="group" aria-label="班別"><button class="chip" data-c="" aria-pressed="true">全部</button><button class="chip" data-c="E28" aria-pressed="false">E28</button><button class="chip" data-c="E27" aria-pressed="false">E27</button><span class="count" id="gcount2"></span></div></header>
   <div class="grid" id="grid"></div>
 </div>
 <script>
@@ -119,7 +121,7 @@ function render(){
   $('clr').style.display=q.value?'block':'none';
   deck.scrollLeft=0;cur=0;upd();
   $('grid').innerHTML=list.map((i,k)=>{const p=P[i];return`<button class="tile" data-k="${k}" style="--clr:${col[p.cls]}"><img src="${p.img}" alt="" loading="lazy"><b>${esc(p.n)}</b><span>${esc(p.c)}</span></button>`}).join('');
-  $('gcount').textContent=list.length+' 位'+(cls?'・'+cls:'')+(t?'・搜尋「'+q.value.trim()+'」':'');
+  $('gcount2').textContent=list.length+' 位';$('gcount').textContent=list.length+' 位'+(cls?'・'+cls:'')+(t?'・搜尋「'+q.value.trim()+'」':'');
 }
 function upd(){$('count').textContent=list.length?(cur+1)+' / '+list.length:'0 位';$('prev').disabled=cur<=0;$('next').disabled=cur>=list.length-1}
 function go(k){k=Math.max(0,Math.min(list.length-1,k));const s=deck.children[k];if(s)deck.scrollTo({left:s.offsetLeft});cur=k;upd()}
@@ -128,8 +130,10 @@ $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
 document.addEventListener('keydown',e=>{if(e.target===q||$('ov').classList.contains('open'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
 let tm;q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(render,150)});
 q.addEventListener('keydown',e=>{if(e.key==='Enter')q.blur()});
-$('clr').onclick=()=>{q.value='';render();q.focus()};
-document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cls=b.dataset.c;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+$('clr').onclick=()=>{q.value='';q2.value='';render();q.focus()};
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cls=b.dataset.c;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===cls));render()});
+const q2=$('q2');let tm2;q2.addEventListener('input',()=>{q.value=q2.value;clearTimeout(tm2);tm2=setTimeout(render,150)});q2.addEventListener('keydown',e=>{if(e.key==='Enter')q2.blur()});
+q.addEventListener('input',()=>{q2.value=q.value});
 $('openGrid').onclick=()=>{$('ov').classList.add('open');$('grid').scrollTop=0};
 $('closeGrid').onclick=()=>$('ov').classList.remove('open');
 $('grid').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;$('ov').classList.remove('open');const k=+t.dataset.k;requestAnimationFrame(()=>{deck.style.scrollBehavior='auto';go(k);deck.style.scrollBehavior=''})});
