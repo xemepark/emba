@@ -45,7 +45,7 @@ main{flex:1;position:relative;min-height:0}
 .info{flex:none;padding:16px 20px 20px;border-top:6px solid var(--clr)}
 .info h2{font:900 34px/1.1 "Noto Serif TC",serif;margin:0 0 8px;letter-spacing:.04em}
 .co{font-weight:700;font-size:17px;line-height:1.35}
-.co a{color:inherit;text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:4px;text-decoration-thickness:2px}.co a svg{width:15px;height:15px;margin-left:5px;vertical-align:-1px;fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.co a{color:inherit;text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:4px;text-decoration-thickness:2px}.co a.gs{text-decoration-style:dashed}.co a svg{width:15px;height:15px;margin-left:5px;vertical-align:-1px;fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .ti{color:var(--mute);font-size:16px;margin-top:2px}
 mark{background:light-dark(#f3dcf9,#5a2a68);color:inherit;border-radius:3px}
 .nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;border-radius:50%;width:48px;height:48px;padding:0;font-size:22px;box-shadow:0 4px 14px rgb(0 0 0/.12)}
@@ -117,7 +117,7 @@ $('total').textContent=P.length;
 function render(){
   const t=q.value.trim().toLowerCase();
   list=P.map((p,i)=>i).filter(i=>{const p=P[i];return(!cls||p.cls===cls)&&(!t||(p.n+' '+p.c+' '+p.t+' '+p.cls).toLowerCase().includes(t))});
-  deck.innerHTML=list.map((i,k)=>{const p=P[i];return`<section class="slide" aria-label="${k+1} / ${list.length}"><article class="card" style="--clr:${col[p.cls]}"><div class="ph"><img class="bg" src="${p.img}" alt="" aria-hidden="true"${k>2?' loading="lazy"':''}><img src="${p.img}" alt="${esc(p.n)}" decoding="async"${k>2?' loading="lazy"':''}><span class="badge" style="background:${col[p.cls]}">${p.cls}</span></div><div class="info"><h2>${hl(p.n,t)}</h2><div class="co">${p.u?`<a href="${esc(p.u)}" target="_blank" rel="noopener noreferrer">${hl(p.c,t)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>`:hl(p.c,t)}</div><div class="ti">${hl(p.t,t)}</div></div></article></section>`}).join('');
+  deck.innerHTML=list.map((i,k)=>{const p=P[i];return`<section class="slide" aria-label="${k+1} / ${list.length}"><article class="card" style="--clr:${col[p.cls]}"><div class="ph"><img class="bg" src="${p.img}" alt="" aria-hidden="true"${k>2?' loading="lazy"':''}><img src="${p.img}" alt="${esc(p.n)}" decoding="async"${k>2?' loading="lazy"':''}><span class="badge" style="background:${col[p.cls]}">${p.cls}</span></div><div class="info"><h2>${hl(p.n,t)}</h2><div class="co">${p.u?`<a href="${esc(p.u)}" target="_blank" rel="noopener noreferrer">${hl(p.c,t)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>`:`<a class="gs" href="https://www.google.com/search?q=${encodeURIComponent(p.c+' 官網')}" target="_blank" rel="noopener noreferrer" title="用 Google 搜尋這家公司">${hl(p.c,t)}<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></a>`}</div><div class="ti">${hl(p.t,t)}</div></div></article></section>`}).join('');
   $('empty').style.display=list.length?'none':'grid';
   $('clr').style.display=q.value?'block':'none';
   deck.scrollLeft=0;cur=0;upd();
